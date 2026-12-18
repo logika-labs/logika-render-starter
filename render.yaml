@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: logika-starter
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    envVars:
+      # The SDK key, as authorization=Bearer%20ls_…; the Dashboard asks for it when the Blueprint is created.
+      - key: OTEL_EXPORTER_OTLP_HEADERS
+        sync: false
